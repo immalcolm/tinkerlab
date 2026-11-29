@@ -33,28 +33,28 @@ const markerColors = ['#a03523', '#437042', '#7747a6', '#2a6991', '#a34172'];
 const courses = {
   BUILD: {
     code: 'N54', title: 'Diploma in Information Technology',
-    description: 'Develop digital products and explore areas such as software engineering, immersive media and AI solutioning.',
+    description: 'Build apps and other digital products. Explore software engineering, immersive media, or AI.',
     example: 'Design an app that helps students find quiet places to study on campus.',
   },
   MODEL: {
     code: 'N81', title: 'Diploma in Applied AI & Analytics',
-    description: 'Use data analytics and machine learning to answer questions and build AI solutions.',
+    description: 'Find patterns in data and train models to make predictions.',
     example: 'Use past cafeteria sales to estimate how much food to prepare tomorrow.',
   },
   DEFEND: {
     code: 'N94', title: 'Diploma in Cybersecurity & Digital Forensics',
-    description: 'Learn to protect digital systems and examine evidence when a security incident occurs.',
-    example: 'Work through a fictional incident timeline and decide what evidence to save.',
+    description: 'Learn how to protect computer systems and examine digital evidence after a security incident.',
+    example: 'Read a fictional incident timeline. Which records would you save as evidence?',
   },
   CHECK: {
     code: 'N16', title: 'Diploma in Computing with Law',
-    description: 'Combine computing with legal and compliance concepts to build tools for people working with rules and documents.',
-    example: 'Sketch a tool that helps a club check whether its event forms are complete.',
+    description: 'Learn to build software for legal and compliance work.',
+    example: 'Sketch a form checker that points out what a school club forgot to fill in.',
   },
   EXPLORE: {
     code: 'N98', title: 'Common ICT Programme',
-    description: 'Try ICT foundations in your first semester before choosing one of the four ICT diplomas.',
-    example: 'Which would you try first: building an app, exploring data, investigating an incident, or designing a LegalTech tool?',
+    description: 'Study ICT basics in your first semester, then choose one of the four diplomas.',
+    example: 'Which would you try first? Build an app, look for patterns in data, investigate an incident, or design a form checker.',
   },
 };
 
@@ -164,7 +164,7 @@ function revealCourse(word) {
 
 function select(word, trace) {
   if (!targets.includes(word)) {
-    $('feedback').textContent = `Try one of the words on your list.`;
+    $('feedback').textContent = 'Choose a word from the list.';
     return;
   }
 
@@ -183,8 +183,8 @@ function select(word, trace) {
     }
     updateProgress();
     $('feedback').textContent = found.size === targets.length
-      ? edition ? 'You unlocked every course card. Tap a marked word to revisit it.' : 'You inked every word. Play again for a new mural.'
-      : `${word.toLowerCase()} found!`;
+      ? edition ? 'All five cards found. Tap a marked word to read its card again.' : 'You found all four words. Play again to shuffle the wall.'
+      : `Found ${word.toLowerCase()}.`;
   }
 
   if (edition) revealCourse(word);
@@ -205,7 +205,7 @@ function resetRound(remix) {
   }
   render(nextWords);
   updateProgress();
-  $('feedback').textContent = 'Pick any word from the list to start.';
+  $('feedback').textContent = '';
 }
 
 function inside(point, polygon) {
@@ -308,7 +308,7 @@ $('hint').addEventListener('click', () => {
   clearHint();
   hintWord = next;
   wordButtons.get(next).classList.add('is-hinted');
-  $('feedback').textContent = `Look for ${next.toLowerCase()} inside the dashed ring.`;
+  $('feedback').textContent = `Look for ${next.toLowerCase()} in the dashed circle.`;
 });
 $('reset').addEventListener('click', () => resetRound(true));
 $('close-card').addEventListener('click', () => card.close());
@@ -338,8 +338,8 @@ if (edition) {
   document.title = 'NP ICT Open House Wordwall | TinkerLab';
   $('edition-name').textContent = 'Ngee Ann Polytechnic · ICT Open House';
   document.querySelector('h1').textContent = 'ICT Wordwall';
-  $('intro').textContent = 'Tap or circle a word to unlock an ICT course card.';
-  $('task').textContent = 'Unlock five cards';
+  $('intro').textContent = 'Tap or circle a word from the list to see its course.';
+  $('task').textContent = 'Find five courses';
   $('edition-link').textContent = 'General demo';
   $('edition-link').href = 'demo.html';
   $('studio-link').hidden = true;

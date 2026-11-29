@@ -1,22 +1,32 @@
 # TinkerLab
 
-Small experiments. Big ideas. A collection of creative coding projects by Malcolm.
+Browser games and interactive exhibits by Malcolm.
 
-[Live portfolio](https://immalcolm.github.io/tinkerlab/) · [Tech Drop](https://immalcolm.github.io/tinkerlab/lucky_drop/v3/)
+[TinkerLab homepage](https://immalcolm.github.io/tinkerlab/)
 
-## TECH DROP 5.0 — NP ICT
+## Wordwall
 
-A one-button technology discovery arcade for Ngee Ann Polytechnic School of InfoComm Technology exhibitions. Drop a luminous ball through 90 chrome pegs, follow its physical landing, then discover one of six identities: AI Architect, Cyber Guardian, Code Creator, Data Detective, Cloud Pilot or UX Inventor.
+Find words on a hand-lettered wall. Tap or circle a word to mark it. In the NP ICT edition, each find opens a card for one of the four diplomas or the Common ICT Programme.
 
-- One authoritative 240Hz swept-circle CCD simulation, with peg normals, friction, spin, rounded collector dividers and exact swept floor contact. Deterministic tracks are recorded at 120Hz and played at their physical duration.
-- Discovery uses natural initial conditions; demonstration uses validated naturally landing seeds. Neither mode steers the ball. Incomplete simulations cannot become results. Natural outcomes are not equally distributed.
-- Neutral flight colour, directional contact sparks and bounded peg pulses lead into landing → rising core → six distinct canvas reveal scenes → a still photo moment. The photo window defaults to five seconds and can be set to 3–15 seconds.
+- [Play Wordwall](https://immalcolm.github.io/tinkerlab/wordwall/demo.html)
+- [Play the NP ICT Open House edition](https://immalcolm.github.io/tinkerlab/wordwall/demo.html?edition=np-ict)
+- [Open Wordwall Studio V7](https://immalcolm.github.io/tinkerlab/wordwall/wordwall-studio-v7.html) to edit artwork and export projects or SVGs.
+
+For a booth, turn on **Exhibit mode**. The browser enters fullscreen where supported, and the wall resets after 90 seconds of inactivity. Follow the [booth checklist](wordwall/TODO.md) and see the [Wordwall notes](wordwall/wordwall-v56-next.md) for test commands and editing instructions.
+
+## Tech Drop 5.0
+
+A one-button arcade game for Ngee Ann Polytechnic’s School of InfoComm Technology. Drop a ball through 90 pegs. Where it lands determines which of six tech roles appears. [Play Tech Drop](https://immalcolm.github.io/tinkerlab/lucky_drop/v3/)
+
+- Physics runs at 240 Hz with swept-circle collision detection, friction, and spin. Deterministic replays record at 120 Hz and play at the original speed.
+- Discovery starts from random initial conditions. Demonstration uses seeds checked for their landing slots. The simulation must finish before it can show a result. Some slots come up more often than others.
+- Each role has its own reveal scene. The still frame for photos lasts five seconds by default and can be set to 3–15 seconds.
 - Generated Web Audio: layered launch bass, velocity-sensitive contact tones and noise, spatial panning, a compressor, a 12-voice budget and six fanfares. Mute silences scheduled sounds; reset clears voices and effects.
 - Display-aware Canvas 2D backing resolution, cached peg materials, High/Medium/Low/Auto quality, reduced-motion support and operator effects intensity.
 - Touch, mouse, Space, Enter and Z input; Space/Enter USB HID buttons work as keyboard input. Native controls retain their own keyboard behavior. Hidden results/settings are inert, and the settings dialog wraps keyboard focus. A dismissible ready-screen notice explains detected Reduce Motion; iPhone/iPad visitors also get a Silent Mode and media-volume tip. Notices stay out of gameplay, results and operator settings.
 - Event, sound, quality, effects and reset settings persist in local storage when available; HUD visibility is session-only. Automatic reset can be disabled for a visible Play again button. The optional NP course link is off by default and requires internet when opened.
 
-The production game is the standalone **`lucky_drop/v3/index.html`**. Open that file directly or serve it from a static host. Play needs no CDN, server or external sound files. The repository directory is still named `v3` to preserve existing links; the visible release is 5.0. The v1 and v2 experiments are preserved.
+For local play, open `lucky_drop/v3/index.html` in a browser or serve it from a static host. The game runs offline. The folder name `v3` keeps older links working.
 
 ## Operator controls
 

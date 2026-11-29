@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050a17">
-  <meta name="description" content="TinkerLab — Small experiments. Big ideas. A creative playground for code, creativity and curiosity. Explore interactive prototypes, real-time physics engines, and creative coding.">
-  <title>TinkerLab — Small experiments. Big ideas.</title>
+  <meta name="description" content="Play Wordwall and Tech Drop, two browser experiments by Malcolm.">
+  <title>TinkerLab | Browser games and exhibits</title>
   <style>
     :root {
       --bg: #040814;
@@ -148,28 +148,6 @@
       padding: 96px 0 64px;
       text-align: center;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: rgba(216, 255, 62, 0.08);
-      border: 1px solid rgba(216, 255, 62, 0.25);
-      color: var(--accent-lime);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 24px;
-    }
-    .hero-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-lime);
-      box-shadow: 0 0 8px var(--accent-lime);
-    }
     .hero h1 {
       font-size: clamp(40px, 6vw, 68px);
       font-weight: 900;
@@ -187,28 +165,6 @@
       color: var(--text-muted);
       max-width: 680px;
       margin: 0 auto 36px;
-    }
-    .hero-metrics {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .metric-pill {
-      background: rgba(14, 27, 54, 0.6);
-      border: 1px solid rgba(143, 164, 196, 0.15);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .metric-pill strong {
-      color: var(--accent-cyan);
     }
 
     /* Filter Tabs */
@@ -438,15 +394,6 @@
       text-align: center;
       margin-bottom: 48px;
     }
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--accent-cyan);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
     .section-title {
       font-size: 32px;
       font-weight: 900;
@@ -524,7 +471,7 @@
       <ul class="nav-links">
         <li><a href="#experiments">Experiments</a></li>
         <li><a href="#philosophy">Architecture</a></li>
-        <li><a href="https://github.com/immalcolm/tinkerlab" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub Repo ↗</a></li>
+        <li><a href="https://github.com/immalcolm/tinkerlab" target="_blank" rel="noopener noreferrer" class="nav-btn">GitHub ↗</a></li>
       </ul>
     </div>
   </header>
@@ -533,19 +480,8 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
-          CREATIVE CODE & PHYSICS PLAYGROUND
-        </div>
-        <h1>Small experiments.<br><span class="gradient-text">Big ideas.</span></h1>
-        <p class="tagline">A personal laboratory for code, creativity and curiosity. Exploring real-time simulation mechanics, procedural Web Audio, deterministic physics, and interactive technology experiences.</p>
-        
-        <div class="hero-metrics">
-          <div class="metric-pill"><span>Mechanics:</span> <strong>Continuous CCD</strong></div>
-          <div class="metric-pill"><span>Audio:</span> <strong>Procedural Synth</strong></div>
-          <div class="metric-pill"><span>Framework:</span> <strong>Zero Bloat / Pure Canvas</strong></div>
-          <div class="metric-pill"><span>Deployment:</span> <strong>GitHub Pages Ready</strong></div>
-        </div>
+        <h1>Browser games<br><span class="gradient-text">and exhibits</span></h1>
+        <p class="tagline">Circle words in Wordwall or drop a ball through the pegs in Tech Drop.</p>
 
         <!-- Category Filters -->
         <div class="filter-bar" id="filterBar" role="tablist">
@@ -569,24 +505,23 @@
     <section class="philosophy" id="philosophy">
       <div class="container">
         <div class="section-title-wrap">
-          <div class="section-eyebrow">// DEVELOPMENT PRINCIPLES</div>
-          <h2 class="section-title">Engineered with Purpose</h2>
+          <h2 class="section-title">How the games work</h2>
         </div>
         <div class="principles-grid">
           <article class="principle-box">
             <div class="principle-icon">⚡</div>
-            <h3>Zero Dependency Bloat</h3>
-            <p>Built with native HTML5, modern Canvas 2D, and Web Audio API. Fast load times (&lt;15ms), zero npm bundle overhead at runtime, and rock-solid cross-browser stability.</p>
+            <h3>Art and sound in the browser</h3>
+            <p>Tech Drop draws on Canvas and generates sound with Web Audio. Wordwall draws its letters with SVG.</p>
           </article>
           <article class="principle-box">
             <div class="principle-icon">🎯</div>
-            <h3>Deterministic Physics</h3>
-            <p>120Hz/240Hz fixed-step integration, continuous collision detection (CCD), and true momentum transfer. Predictable, replayable, and completely independent of render frame rates.</p>
+            <h3>Replayable physics</h3>
+            <p>Tech Drop runs its physics on a fixed clock. The same starting conditions produce the same landing across frame rates.</p>
           </article>
           <article class="principle-box">
             <div class="principle-icon">🌐</div>
-            <h3>100% Offline & Static</h3>
-            <p>Designed for public kiosk installations, exhibitions, and GitHub Pages hosting with relative subpaths. No backends, no tracking, and zero CDN dependencies.</p>
+            <h3>Local play</h3>
+            <p>Download the project files and open a game locally to play offline. The course guide links need internet.</p>
           </article>
         </div>
       </div>
@@ -595,8 +530,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>TinkerLab — Creative Coding Playground by <a href="https://github.com/immalcolm" target="_blank" rel="noopener noreferrer">Malcolm</a></p>
-      <p style="margin-top: 8px; opacity: 0.65;">Designed for Ngee Ann Polytechnic School of InfoComm Technology outreach & general creative exploration.</p>
+      <p>TinkerLab by <a href="https://github.com/immalcolm" target="_blank" rel="noopener noreferrer">Malcolm</a></p>
+      <p style="margin-top: 8px; opacity: 0.65;">Wordwall and Tech Drop include editions for Ngee Ann Polytechnic’s School of InfoComm Technology.</p>
     </div>
   </footer>
 
@@ -608,14 +543,14 @@
     const PROJECTS = [
       {
         id: 'tech-drop-v3',
-        title: 'TECH DROP 5.0 — Flagship Arcade Experience',
+        title: 'Tech Drop 5.0',
         categories: ['Mini Games', 'Interactive UI', 'AI & Simulation', 'Creative Coding'],
-        version: 'v5.0 (Featured)',
+        version: 'v5.0',
         featured: true,
-        badge: 'FLAGSHIP INSTALLATION',
+        badge: 'NP ICT ARCADE',
         badgeClass: 'flagship',
-        description: 'Flagship interactive arcade installation engineered for Ngee Ann Polytechnic School of InfoComm Technology. Features a massive 74.5% screen coverage board, 90 metallic pegs, 29px luminous ball, continuous collision detection (CCD), pentatonic combo arpeggios, and 6 bespoke superpower reveals.',
-        tags: ['Canvas 2D', 'Swept CCD Physics', '74.5% Board', 'Pentatonic Audio', 'NP ICT', 'Kiosk Ready'],
+        description: 'Drop a ball through 90 pegs to discover one of six tech roles. Built for NP ICT events.',
+        tags: ['Canvas 2D', 'Collision Detection', 'Web Audio'],
         launchUrl: './lucky_drop/v3/index.html',
         thumbUrl: './lucky_drop/v3/all_six_superpowers.jpg',
         repoUrl: 'https://github.com/immalcolm/tinkerlab/tree/main/lucky_drop/v3'
@@ -628,8 +563,8 @@
         featured: false,
         badge: 'HAND-LETTERED MURAL',
         badgeClass: 'standard',
-        description: 'Tap or circle words to ink a hand-lettered mural. The NP ICT Open House edition reveals a course card for each discovery.',
-        tags: ['Touch', 'SVG Lettering', 'NP ICT', 'Exhibit Mode'],
+        description: 'Find words by tapping or circling them. In the NP ICT edition, each find opens a course card.',
+        tags: ['Touch', 'SVG', 'Exhibit Mode'],
         launchUrl: './wordwall/demo.html',
         launchLabel: 'Play Wordwall',
         editionUrl: './wordwall/demo.html?edition=np-ict',
@@ -638,13 +573,13 @@
       },
       {
         id: 'tech-drop-v2',
-        title: 'TECH DROP 2.0',
+        title: 'Tech Drop 2.0',
         categories: ['Mini Games', 'Interactive UI'],
         version: 'v2.0',
         featured: false,
         badge: 'ARCADE PROTOTYPE',
         badgeClass: 'standard',
-        description: 'The second-generation Plinko prototype introducing the NP ICT branding theme, gift box capture animations, responsive kiosk scaling, and foundational synthesized sound effects.',
+        description: 'The second version of Tech Drop added a gift box at each landing, kiosk sizing, and sound.',
         tags: ['Arcade Prototype', 'Canvas 2D', 'Web Audio', 'NP ICT'],
         launchUrl: './lucky_drop/v2/index.html',
         thumbUrl: './lucky_drop/v2/preview_result.png',
@@ -656,10 +591,10 @@
         categories: ['Mini Games'],
         version: 'v1.0',
         featured: false,
-        badge: 'ORIGIN PROTOTYPE',
+        badge: 'FIRST VERSION',
         badgeClass: 'standard',
-        description: 'The foundational peg-drop simulation exploring Plinko trajectory mechanics, basic collision detection, and HTML5 Canvas drawing that started the TinkerLab drop series.',
-        tags: ['Prototype', 'Canvas 2D', 'Proof of Concept'],
+        description: 'The original peg-drop game. Watch where the ball lands after it hits the pegs.',
+        tags: ['Canvas 2D', 'Collision Detection'],
         launchUrl: './lucky_drop/v1/index.html',
         thumbUrl: './lucky_drop/v1/preview_v1.png',
         repoUrl: 'https://github.com/immalcolm/tinkerlab/tree/main/lucky_drop/v1'
@@ -676,7 +611,7 @@
         : PROJECTS.filter(p => p.categories.includes(filter));
 
       if (!filtered.length) {
-        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-muted); font-family: var(--font-mono);">No experiments found in category "${filter}". More prototypes in development!</div>`;
+        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-muted); font-family: var(--font-mono);">No experiments in ${filter} yet.</div>`;
         return;
       }
 
@@ -699,7 +634,7 @@
             </div>
             <div class="card-actions">
               <a href="${p.launchUrl}" class="launch-btn" target="_blank" rel="noopener noreferrer">
-                ${p.launchLabel || 'Launch Experiment'} ↗
+                ${p.launchLabel || 'Play'} ↗
               </a>
               ${p.editionUrl ? `<a href="${p.editionUrl}" class="source-btn edition-btn" target="_blank" rel="noopener noreferrer">NP ICT Open House ↗</a>` : ''}
               <a href="${p.repoUrl}" class="source-btn" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" aria-label="View Source">
