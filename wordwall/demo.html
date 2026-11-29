@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0df">
+  <title>Wordwall | TinkerLab</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="masthead" aria-label="Wordwall editions">
+      <a href="../index.html">TinkerLab</a>
+      <a id="edition-link" href="?edition=np-ict">NP ICT edition</a>
+    </nav>
+    <header class="heading">
+      <div>
+        <p id="edition-name" class="edition-name">Touch demo</p>
+        <h1>Wordwall</h1>
+        <p id="intro">Tap or circle the words to ink the mural.</p>
+      </div>
+    </header>
+
+    <div class="activity">
+      <section class="paper" aria-label="Wordwall mural">
+        <div id="wall" aria-describedby="intro">
+          <svg id="ink" viewBox="0 0 1000 1000" aria-hidden="true" preserveAspectRatio="none"></svg>
+          <div id="words"></div>
+          <svg class="doodles" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M30 28Q41 27 48 16M37 48Q53 42 64 44M67 20l9-13M935 355q13-18 14-33 7 18 20 23-13 8-14 27-7-11-20-17Z M28 380q30 19 49 1t40-6 M949 82q14 8 30-3" />
+          </svg>
+        </div>
+      </section>
+      <aside class="round" aria-label="Round progress">
+        <div class="round-head">
+          <h2 id="task">Find these words</h2>
+          <span id="progress" aria-live="polite"></span>
+        </div>
+        <ul id="targets" class="target-list"></ul>
+        <p id="feedback" class="feedback" role="status">Pick any word from the list to start.</p>
+        <div class="controls">
+          <button id="hint" class="button" type="button">Hint</button>
+          <button id="reset" class="button" type="button">Start over</button>
+        </div>
+        <button id="exhibit" class="button exhibit" type="button" aria-pressed="false">Exhibit mode</button>
+        <a id="studio-link" class="small-link" href="wordwall-studio-v7.html">Open Wordwall Studio</a>
+      </aside>
+    </div>
+
+    <dialog id="reveal" aria-labelledby="reveal-title">
+      <div class="card">
+        <p id="reveal-meta" class="edition-name"></p>
+        <h2 id="reveal-title"></h2>
+        <p id="reveal-description"></p>
+        <div class="example">
+          <h3>Try this idea</h3>
+          <p id="reveal-example"></p>
+        </div>
+        <div class="card-actions">
+          <button id="close-card" class="button primary" type="button" autofocus>Back to wall</button>
+          <a id="course-link" class="small-link" target="_blank" rel="noopener noreferrer">NP course guide ↗</a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

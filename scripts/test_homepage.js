@@ -54,14 +54,17 @@ const HOME_URL = 'file://' + path.resolve(__dirname, '../index.html');
   // 3. Verify Project Cards Rendering
   const projectCards = await page.$$('.project-card');
   console.log('Project Cards rendered:', projectCards.length);
-  if (projectCards.length !== 3) throw new Error(`Expected 3 project cards, found ${projectCards.length}`);
+  if (projectCards.length !== 4) throw new Error(`Expected 4 project cards, found ${projectCards.length}`);
 
   // 4. Verify Relative URLs on all cards
   const links = await page.$$eval('.launch-btn', els => els.map(e => e.getAttribute('href')));
   console.log('Launch Links:', links);
   if (links[0] !== './lucky_drop/v3/index.html') throw new Error(`Unexpected v3 link: ${links[0]}`);
-  if (links[1] !== './lucky_drop/v2/index.html') throw new Error(`Unexpected v2 link: ${links[1]}`);
-  if (links[2] !== './lucky_drop/v1/index.html') throw new Error(`Unexpected v1 link: ${links[2]}`);
+  if (links[1] !== './wordwall/demo.html') throw new Error(`Unexpected Wordwall link: ${links[1]}`);
+  const edition = await page.$eval('.edition-btn', link => link.getAttribute('href'));
+  if (edition !== './wordwall/demo.html?edition=np-ict') throw new Error(`Unexpected NP ICT edition link: ${edition}`);
+  if (links[2] !== './lucky_drop/v2/index.html') throw new Error(`Unexpected v2 link: ${links[2]}`);
+  if (links[3] !== './lucky_drop/v1/index.html') throw new Error(`Unexpected v1 link: ${links[3]}`);
 
   // 5. Verify Thumbnails Load
   const thumbs = await page.$$eval('.card-thumb', els => els.map(e => e.getAttribute('src')));
@@ -78,14 +81,14 @@ const HOME_URL = 'file://' + path.resolve(__dirname, '../index.html');
   await new Promise(r => setTimeout(r, 200));
   const filteredCount = (await page.$$('.project-card')).length;
   console.log('Cards matching "Creative Coding":', filteredCount);
-  if (filteredCount < 1) throw new Error('Filter failed');
+  if (filteredCount !== 2) throw new Error('Filter failed');
 
   // Reset filter to All
   await page.click('button[data-category="all"]');
   await new Promise(r => setTimeout(r, 200));
   const resetCount = (await page.$$('.project-card')).length;
   console.log('Cards after reset to All:', resetCount);
-  if (resetCount !== 3) throw new Error('Reset filter failed');
+  if (resetCount !== 4) throw new Error('Reset filter failed');
 
   // Capture Desktop Screenshot
   await page.screenshot({ path: path.resolve(__dirname, '../preview_homepage_desktop.png') });
